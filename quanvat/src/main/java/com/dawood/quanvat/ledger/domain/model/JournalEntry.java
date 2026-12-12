@@ -1,4 +1,4 @@
 package com.dawood.quanvat.ledger.domain.model;
 
-public class LedgerPosting {
+public class JournalEntry {
 }
