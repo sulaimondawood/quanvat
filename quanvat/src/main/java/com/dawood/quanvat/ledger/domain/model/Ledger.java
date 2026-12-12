@@ -10,7 +10,7 @@ import org.hibernate.id.uuid.UuidVersion7Strategy;
 
 import java.util.UUID;
 
-@Table(name = "ledger")
+@Table(name = "ledger_accounts")
 @Entity
 @Getter
 public class Ledger {
