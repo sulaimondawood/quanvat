@@ -1,0 +1,15 @@
+services:
+  quanvat-db:
+    image: postgres:14.20
+    container_name: quanvat-postgres-db
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: quanvat_db
+    volumes:
+      - quanvat-db-volume:/var/lib/postgresql/data
+volumes:
+  quanvat-db-volume:
