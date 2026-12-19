@@ -16,4 +16,6 @@ public class JournalEntry {
     @GeneratedValue
     @UuidGenerator(algorithm = UuidVersion7Strategy.class)
     private UUID id;
+
+    private
 }

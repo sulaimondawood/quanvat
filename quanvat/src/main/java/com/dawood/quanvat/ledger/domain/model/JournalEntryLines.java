@@ -1,9 +1,7 @@
 package com.dawood.quanvat.ledger.domain.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.dawood.quanvat.ledger.domain.model.enums.EntrySide;
+import jakarta.persistence.*;
 import org.hibernate.annotations.UuidGenerator;
 import org.hibernate.id.uuid.UuidVersion7Strategy;
 
@@ -16,5 +14,10 @@ public class JournalEntryLines {
     @GeneratedValue
     @UuidGenerator(algorithm = UuidVersion7Strategy.class)
     private UUID id;
+
+    @Enumerated(EnumType.STRING)
+    private EntrySide entrySide;
+
+    private
 
 }

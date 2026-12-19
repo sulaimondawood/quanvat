@@ -19,4 +19,5 @@ public class Ledger {
     @UuidGenerator(algorithm = UuidVersion7Strategy.class)
     private UUID id;
 
+
 }
