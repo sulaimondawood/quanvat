@@ -22,7 +22,7 @@ public class JournalEntry {
 
     private String description;
 
-    private
+//    private
 
     @OneToMany(mappedBy = "journalEntry")
     private List<JournalEntryLines> entryLines;
