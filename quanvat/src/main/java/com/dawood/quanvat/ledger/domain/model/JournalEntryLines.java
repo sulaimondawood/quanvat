@@ -1,6 +1,5 @@
 package com.dawood.quanvat.ledger.domain.model;
 
-import com.dawood.quanvat.ledger.domain.model.enums.EntrySide;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UuidGenerator;
@@ -22,13 +21,18 @@ public class JournalEntryLines {
     private JournalEntry journalEntry;
 
     @ManyToOne
-    private List<LedgerAccount> accounts;
-
-    @Enumerated(EnumType.STRING)
-    private EntrySide entrySide;
+    private List<LedgerAccount> ledgerAccounts;
 
     @Column(nullable = false)
     private String currencyCode;
+
+    @Column(nullable = false)
+    private Long debit = 0L;
+
+    @Column(nullable = false)
+    private Long credit = 0L;
+
+    private Long balanceAfter;
 
     @CreationTimestamp
     @Column(updatable = false, nullable = false)
