@@ -21,6 +21,7 @@ public class JournalEntryLines {
     private JournalEntry journalEntry;
 
     @ManyToOne
+    @Column(name = "ledger_account_id")
     private List<LedgerAccount> ledgerAccounts;
 
     @Column(nullable = false)

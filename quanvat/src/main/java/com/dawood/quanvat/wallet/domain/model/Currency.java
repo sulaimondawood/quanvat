@@ -22,6 +22,7 @@ public class Currency {
     @Column(nullable = false, unique = true)
     private String name;
 
+    @Column(nullable = false)
     private String symbol;
 
     @Column(nullable = false)
