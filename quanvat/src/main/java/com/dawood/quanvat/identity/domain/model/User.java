@@ -28,7 +28,7 @@ public class User {
     private Instant emailVerifiedAt;
 
     @Column(unique = true, nullable = false)
-    private String phoneNumber;
+    private String phone;
 
     private Instant phoneVerifiedAt;
 
