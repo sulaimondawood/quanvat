@@ -1,16 +1,17 @@
 package com.dawood.quanvat.ledger.domain.model;
 
 import jakarta.persistence.*;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UuidGenerator;
 import org.hibernate.id.uuid.UuidVersion7Strategy;
 
 import java.time.Instant;
-import java.util.List;
 import java.util.UUID;
 
 @Table(name = "journal_entry_lines")
 @Entity
+@NoArgsConstructor
 public class JournalEntryLines {
     @Id
     @GeneratedValue
@@ -18,13 +19,14 @@ public class JournalEntryLines {
     private UUID id;
 
     @ManyToOne
+    @JoinColumn(name = "journal_entry_id", nullable = false)
     private JournalEntry journalEntry;
 
     @ManyToOne
-    @Column(name = "ledger_account_id")
-    private List<LedgerAccount> ledgerAccounts;
+    @JoinColumn(name = "ledger_account_id")
+    private LedgerAccount ledgerAccount;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 3)
     private String currencyCode;
 
     @Column(nullable = false)

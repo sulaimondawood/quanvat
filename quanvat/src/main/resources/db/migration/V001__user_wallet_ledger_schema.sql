@@ -29,12 +29,12 @@ create table if not exists currencies(
     created_at timestamptz not null default now()
 );
 
-create table if not exist wallets(
+create table if not exists wallets(
     id uuid primary key,
     user_id uuid not null references users(id),
     currency_code varchar(3) not null references currencies(code),
-    available_balance not null default 0,
-    held_balance not null default 0,
+    available_balance bigint not null default 0,
+    held_balance bigint not null default 0,
     version integer not null default 1,
     status varchar(20)  not null default 'ACTIVE',
     created_at timestamptz not null default now(),
@@ -49,16 +49,30 @@ create table if not exists ledger_accounts(
     name varchar(255) not null,
     account_type varchar(20) not null,
     currency_code varchar(3) not null references currencies(code),
-    wallet_id uuid references wallet(id),
+    wallet_id uuid references wallets(id),
     system boolean not null,
     active boolean not null,
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
 );
 
+create table if not exists journal_entries (
+id uuid primary key,
+reference varchar(64) not null unique,
+description text,
+entry_type varchar(30) not null,
+status varchar(20) not null default 'POSTED',
+correlation_id uuid not null,
+idempotency_key varchar(128) unique,
+reverses_entry_id uuid references journal_entries(id),
+posted_at timestamptz not null default now(),
+created_by varchar(64) not null,
+created_at timestamptz not null default now()
+);
+
 create table if not exists journal_entry_lines(
     id uuid primary key,
-    journal_entry uuid not null references journal_entry(id),
+    journal_entry_id uuid not null references journal_entries(id),
     ledger_account_id uuid not null references ledger_accounts(id),
     currency_code varchar(3) not null references currencies(code),
     debit bigint not null default 0,
